@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0c2f2e">
+<title>しるべ 店舗案内</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  hushed and formal, same house style as 碧のこだわり
+   IDEA   a set of shop cards tucked into a washi folder: one kinari card per store on the deep 碧 ground
+   PICTURE each store's photo at the top of its card (placeholder until photos arrive)
+   COLOUR deep 碧 #0c2f2e, kinari #f1ebdd, sumi #1b1d1c, muted gold #b39660
+   TYPE   Shippori Mincho; store names large, details in a quiet table
+   LAYOUT phone: one card after another; wide: photo beside details */
+:root{--ao:#0c2f2e;--kin:#f1ebdd;--kin2:#e7dfcc;--sumi:#1b1d1c;--gold:#b39660;--gold2:#cdb683;--mute:#5d625f;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ao);color:var(--kin);font:16px/1.9 "Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;letter-spacing:.05em;overflow-x:clip;font-feature-settings:"palt"}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1000px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
+
+.top{text-align:center;padding:max(36px,env(safe-area-inset-top)) 0 clamp(44px,9vw,80px)}
+.top .logo{width:clamp(84px,22vw,112px);margin:0 auto 28px}
+.top h1{margin:0;font-size:clamp(26px,7vw,36px);font-weight:500;letter-spacing:.3em;line-height:1.5}
+.top .rule{width:1px;height:44px;background:var(--gold);margin:22px auto 20px;opacity:.7}
+.top p{margin:0 auto;max-width:26em;font-size:15px;color:#cfc8b6}
+
+.list{display:grid;gap:clamp(28px,6vw,48px);padding-bottom:40px}
+.card{background:var(--kin);color:var(--sumi);display:grid}
+.ph{position:relative;aspect-ratio:4/3;overflow:hidden;background:radial-gradient(120% 90% at 30% 20%,#efe7d6 0%,#e2d8c3 60%,#d6cbb3 100%)}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph .ph-l{position:absolute;inset:0;display:grid;place-items:center;color:#8a7448;font-size:13px;letter-spacing:.2em}
+.ph .ph-l span{border:1px solid color-mix(in srgb,var(--gold) 55%,transparent);padding:10px 18px}
+.ph.has-img .ph-l{display:none}
+.info{padding:clamp(24px,5vw,40px)}
+.tag{display:inline-block;font-size:13px;letter-spacing:.2em;color:var(--gold);border-left:1px solid var(--gold);padding-left:10px;margin-bottom:10px}
+.card h2{margin:0;font-size:clamp(24px,6.4vw,32px);font-weight:600;letter-spacing:.14em;line-height:1.4}
+.card .alias{margin:4px 0 0;font-size:13px;color:var(--mute)}
+.card .lead{margin:18px 0 22px;font-size:15.5px;line-height:2}
+dl{margin:0;display:grid;grid-template-columns:5.2em minmax(0,1fr);border-top:1px solid color-mix(in srgb,var(--gold) 50%,transparent)}
+dt,dd{margin:0;padding:11px 0;border-bottom:1px solid color-mix(in srgb,var(--gold) 30%,transparent);font-size:14.5px;line-height:1.8}
+dt{color:var(--mute);letter-spacing:.14em}
+dd .t{white-space:nowrap}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+.btn{display:flex;align-items:center;justify-content:center;min-height:50px;padding:10px 14px;text-decoration:none;font-size:15px;letter-spacing:.16em;border:1px solid var(--ao);color:var(--ao);text-align:center}
+.btn.fill{background:var(--ao);color:var(--kin)}
+.btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.btn.off{opacity:.4;pointer-events:none}
+
+.foot{padding:20px 0 calc(64px + env(safe-area-inset-bottom))}
+.foot .btns{display:grid;gap:12px;max-width:440px;margin:0 auto}
+.foot .btn{border-color:color-mix(in srgb,var(--gold) 70%,transparent);color:var(--kin);min-height:56px}
+.foot small{display:block;text-align:center;margin-top:44px;font-size:12px;letter-spacing:.2em;color:#8fa29f}
+
+.js .rv{opacity:0;transform:translateY(20px);transition:opacity 1.2s ease,transform 1.2s ease}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}}
+
+@media (min-width:820px){
+ .card{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .ph{aspect-ratio:auto;min-height:100%}
+ .card:nth-child(even) .ph{order:2}
+}
+</style>
+</head>
+<body>
+
+<header class="top wrap">
+  <img class="logo" src="../img/logo.png" alt="焼鳥しるべ 〜碧 Ao〜">
+  <h1>店舗案内</h1>
+  <div class="rule"></div>
+  <p>焼鳥しるべ 〜碧 Ao〜 の姉妹店をご案内いたします。</p>
+</header>
+
+<main class="wrap list" id="list"></main>
+
+<footer class="foot wrap">
+  <div class="btns">
+    <a class="btn" href="../">碧のこだわり</a>
+    <a class="btn" id="lineback" href="#">公式LINEへ戻る</a>
+  </div>
+  <small>© 焼鳥しるべ 〜碧 Ao〜</small>
+</footer>
+
+<script>
+{
+/* ================================================================
+   店舗情報:ここを書き換えるだけで反映されます
+   - 空("")の項目は表示されません
+   - 写真は img/stores/ に同じ名前で置くと自動で表示されます
+   ================================================================ */
+const LINE_URL = "https://line.me/R/ti/p/@236drwoj";
+const STORES = [
+  {
+    tag: "最上位ブランド",
+    name: "焼鳥しるべ",
+    alias: "",
+    photo: "../img/stores/yakitori-shirube.jpg",
+    lead: "備長炭で焼き上げる伊達鶏を、コースでお楽しみいただけます。土鍋ご飯がつく「しるべコース」がおすすめです。",
+    address: "神奈川県横浜市中区宮川町2-48-2 桜木町NSビル1階",
+    access: "桜木町駅 徒歩5分",
+    hours: ["17:00〜(L.O. 22:30)"],
+    closed: "無休",
+    tel: "045-325-8105",
+    url: ""   // 予約ページ等(任意)
+  },
+  {
+    tag: "関内",
+    name: "鳥しるべ 関内店",
+    alias: "炭焼四季 鳥しるべ",
+    photo: "../img/stores/kannai.jpg",
+    lead: "宮崎県産の銘柄鶏を、日向備長炭で焼き上げます。",
+    address: "神奈川県横浜市中区弁天通2-30 OMT関内ビル1F",
+    access: "みなとみらい線 日本大通り駅 徒歩4分/市営地下鉄 関内駅 徒歩5分",
+    hours: ["月〜金 16:00〜23:00(L.O. 22:30)","土 15:00〜23:00(L.O. 22:30)","日・祝 15:00〜23:00(L.O. 22:00)","祝前日 16:00〜23:00"],
+    closed: "",
+    tel: "045-228-8175",
+    url: ""
+  },
+  {
+    tag: "野毛",
+    name: "鳥しるべ 満天ホール店",
+    alias: "炭焼四季 鳥導",
+    photo: "../img/stores/manten.jpg",
+    lead: "野毛の横丁「満天ホール」で、本格的な焼き鳥と日本酒をアットホームな雰囲気で気軽に。",
+    address: "神奈川県横浜市中区野毛町1-32 NOGE AKINDO BLDG 1F",
+    access: "JR桜木町駅 徒歩3分",
+    hours: ["月〜金 17:00〜24:00(L.O. 23:00)","土・祝 12:00〜24:00(L.O. 23:00)","日 12:00〜24:00(L.O. 23:00)"],
+    closed: "不定休",
+    tel: "045-315-4955",
+    url: ""
+  }
+];
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const row = (k, v) => v ? `<dt>${k}</dt><dd>${v}</dd>` : "";
+const map = s => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(s.address + " " + s.name);
+
+document.getElementById("list").innerHTML = STORES.map(s => `
+  <article class="card rv">
+    <div class="ph" data-src="${esc(s.photo)}"><div class="ph-l"><span>店舗写真</span></div></div>
+    <div class="info">
+      ${s.tag ? `<span class="tag">${esc(s.tag)}</span>` : ""}
+      <h2>${esc(s.name)}</h2>
+      ${s.alias ? `<p class="alias">${esc(s.alias)}</p>` : ""}
+      ${s.lead ? `<p class="lead">${esc(s.lead)}</p>` : ""}
+      <dl>
+        ${row("住所", esc(s.address))}
+        ${row("アクセス", esc(s.access))}
+        ${row("営業時間", s.hours.map(h => esc(h)).join("<br>"))}
+        ${row("定休日", esc(s.closed))}
+        ${row("電話", s.tel ? `<span class="t">${esc(s.tel)}</span>` : "")}
+      </dl>
+      <div class="acts">
+        ${s.tel ? `<a class="btn fill" href="tel:${esc(s.tel.replace(/-/g,""))}">電話する</a>` : `<span class="btn off">電話する</span>`}
+        <a class="btn" href="${esc(map(s))}" target="_blank" rel="noopener">地図を見る</a>
+        ${s.url ? `<a class="btn" style="grid-column:1/-1" href="${esc(s.url)}" target="_blank" rel="noopener">予約・詳細</a>` : ""}
+      </div>
+    </div>
+  </article>`).join("");
+
+document.getElementById("lineback").href = LINE_URL;
+
+document.querySelectorAll(".ph[data-src]").forEach(el => {
+  const img = new Image();
+  img.alt = ""; img.loading = "lazy"; img.decoding = "async";
+  img.onload = () => el.classList.add("has-img");
+  img.onerror = () => img.remove();
+  img.src = el.dataset.src;
+  el.prepend(img);
+});
+
+if ("IntersectionObserver" in window) {
+  document.documentElement.classList.add("js");
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold:.06});
+  document.querySelectorAll(".rv").forEach(el => io.observe(el));
+}
+}
+</script>
+</body>
+</html>

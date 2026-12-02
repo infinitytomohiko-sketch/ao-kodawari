@@ -171,7 +171,7 @@ a{color:inherit}
 const LINKS = {
   reserve:   "",   // ご予約(OMAKASE)のURL
   instagram: "",   // InstagramのURL
-  shop:      "",   // 店舗情報(Googleマップ等)のURL
+  shop:      "./stores/",   // 店舗情報(姉妹店の店舗案内ページ)
   line:      "https://line.me/R/ti/p/@236drwoj" // 公式LINE
 };
 const PHOTOS = {
@@ -234,7 +234,7 @@ document.getElementById("btns").innerHTML = BUTTONS.map(b => {
   const url = LINKS[b.key];
   const inner = `${esc(b.label)}${b.sub ? ` <small>${esc(b.sub)}</small>` : ""}${url ? "" : ` <small>準備中</small>`}`;
   return url
-    ? `<a class="btn ${b.primary ? "primary" : ""}" href="${esc(url)}" target="_blank" rel="noopener">${inner}</a>`
+    ? `<a class="btn ${b.primary ? "primary" : ""}" href="${esc(url)}" ${url.startsWith("http") ? " target=\"_blank\" rel=\"noopener\"" : ""}>${inner}</a>`
     : `<span class="btn off ${b.primary ? "primary" : ""}" aria-disabled="true">${inner}</span>`;
 }).join("");
 
